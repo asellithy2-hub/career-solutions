@@ -417,6 +417,14 @@ h2 {
 
 /* ---------- الخطوات ---------- */
 
+.step-note {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: .8125rem;
+  color: var(--ink-3);
+}
+
 .steps {
   list-style: none;
   margin: 0;
