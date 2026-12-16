@@ -123,7 +123,21 @@
     </div>
   </section>
 
-  <section class="section" id="change">
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>مين أنا</h2>
+        <p class="section-sub">التموضع المهني، مش كتابة سيرة وخلاص.</p>
+      </div>
+      <div class="about-body js-fade">
+        <p>أنا أحمد، مهندس، وشغلي التموضع المهني — إني أظبط إزاي خبرتك تبان للشركة اللي إنت عايز تشتغل فيها.</p>
+        <p>من ٢٠٢٣ وأنا ببني هوية مهنية لآلاف الناس في كل التخصصات، من حديث التخرج لأصحاب الخبرات القيادية. وأغلب اللي بيجيوني مشكلتهم مش في الخبرة — الخبرة موجودة، بس مش مكتوبة بالطريقة اللي صاحب العمل بيدور بيها.</p>
+        <p>فالشغل بيمشي على تلات حاجات: استراتيجية السيرة (إيه اللي يتحط، وإيه اللي يتشال، وإزاي يتكتب)، أنظمة الفلترة اللي بتقرا السيرة قبل الريكروتر (ATS)، وبروفايل لينكد إن بيظهر في نتايج البحث مش بيبقى موجود وخلاص. عربي وإنجليزي.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="change">
     <div class="wrap">
       <div class="section-head">
         <h2>إيه اللي بيتغيّر بالظبط</h2>
@@ -154,7 +168,7 @@
     </div>
   </section>
 
-  <section class="section section-alt" id="how">
+  <section class="section" id="how">
     <div class="wrap">
       <div class="section-head">
         <h2>إزاي بتشتغل</h2>
@@ -181,7 +195,7 @@
     </div>
   </section>
 
-  <section class="section" id="reviews">
+  <section class="section section-alt" id="reviews">
     <div class="wrap">
       <div class="section-head">
         <h2>٥.٠ من ٥ — ٢٢٦ تقييم على خمسات</h2>
@@ -241,7 +255,7 @@
     </div>
   </section>
 
-  <section class="section section-alt" id="faq">
+  <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
         <h2>أسئلة شائعة</h2>
@@ -300,19 +314,21 @@
 
 <script>
 (function () {
-  var grid = document.querySelector('.shots');
-  if (!grid || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cards = [].slice.call(grid.children);
-  function showAll() { cards.forEach(function (c) { c.classList.add('is-in'); }); }
-  grid.classList.add('js-reveal');
+  var roots = [].slice.call(document.querySelectorAll('.shots, .js-fade'));
+  if (!roots.length) return;
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-  cards.forEach(function (c) { io.observe(c); });
-  setTimeout(showAll, 2500);
+  var items = [];
+  roots.forEach(function (root) {
+    root.classList.add('js-reveal');
+    [].slice.call(root.children).forEach(function (child) { items.push(child); io.observe(child); });
+  });
+  setTimeout(function () { items.forEach(function (c) { c.classList.add('is-in'); }); }, 2500);
 })();
 </script>
 

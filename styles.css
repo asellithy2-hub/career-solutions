@@ -484,6 +484,32 @@ h2 {
 /* ---------- التقييمات ---------- */
 
 /* عمود واحد على الموبايل، وعمودين على الديسكتوب، من غير أي قص للصورة */
+.about-body {
+  max-width: 70ch;
+}
+
+.about-body p {
+  margin: 0 0 1.1em;
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  color: var(--ink);
+}
+
+.about-body p:last-child { margin-bottom: 0; }
+
+.js-fade > * {
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.js-fade.js-reveal > *:not(.is-in) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-fade.js-reveal > *:not(.is-in) { opacity: 1; transform: none; }
+}
+
 .shots {
   display: grid;
   grid-template-columns: 1fr;
@@ -492,7 +518,33 @@ h2 {
 }
 
 @media (min-width: 760px) {
-  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .about-body {
+  max-width: 70ch;
+}
+
+.about-body p {
+  margin: 0 0 1.1em;
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  color: var(--ink);
+}
+
+.about-body p:last-child { margin-bottom: 0; }
+
+.js-fade > * {
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.js-fade.js-reveal > *:not(.is-in) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-fade.js-reveal > *:not(.is-in) { opacity: 1; transform: none; }
+}
+
+.shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 }
 
 .shot {
